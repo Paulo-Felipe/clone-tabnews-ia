@@ -1,0 +1,27 @@
+# AGENTS.md
+
+Este arquivo orienta agentes de IA ao trabalhar neste repositório.
+
+## Sobre o projeto
+
+**clone-tabnews-ia** é uma reimplementação do [TabNews](https://tabnews.com.br), feita para o curso [curso.dev](https://curso.dev) com o uso de agentes de IA.
+
+## Stack
+
+- **Next.js** com **App Router** (versões em `package.json`)
+- JavaScript (sem TypeScript)
+- Versão do Node.js fixada em `.nvmrc`
+
+## Comandos
+
+```bash
+npm install     # instala as dependências
+npm run dev     # servidor de desenvolvimento
+npm run build   # build de produção
+npm run start   # sobe o build de produção
+```
+
+## Convenções
+
+- Mensagens de commit em português, no imperativo (ex.: "Migra o site para Next.js...").
+- Conteúdo e interface em português do Brasil.
