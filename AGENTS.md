@@ -10,7 +10,7 @@ Este arquivo orienta agentes de IA ao trabalhar neste repositório.
 
 - **Next.js** com **App Router** (versões em `package.json`)
 - JavaScript (sem TypeScript)
-- **PostgreSQL** local no Docker (`compose.yaml`), com as credenciais em `.env.development`
+- **PostgreSQL** local no Docker (`compose.yaml`), com as credenciais em `.env.development`. Se existir, a `DATABASE_URL` tem prioridade sobre elas e usa SSL (ex.: Neon, na Vercel)
 - Versão do Node.js fixada em `.nvmrc`
 
 ## Comandos
