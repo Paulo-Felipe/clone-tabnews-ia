@@ -28,6 +28,16 @@ npm run format  # formata os arquivos com o Prettier
 npm run format:check  # só verifica a formatação, sem alterar arquivos
 ```
 
+## Fluxo de trabalho (GitHub Flow)
+
+Toda mudança segue o [GitHub Flow](https://docs.github.com/pt/get-started/using-github/github-flow). Nunca faça commit direto na `main`.
+
+1. Atualize a `main` antes de começar: `git switch main && git pull --ff-only`.
+2. Crie a branch a partir dela, com um nome curto e descritivo: `git switch -c nome-da-branch`.
+3. Faça os commits, envie a branch e abra um pull request para a `main`.
+4. Faça o merge só depois que o CI passar.
+5. Depois do merge, volte para a `main`, atualize-a e apague a branch local e a remota.
+
 ## Convenções
 
 - Mensagens de commit em português, no imperativo (ex.: "Migra o site para Next.js...").
