@@ -1,0 +1,7 @@
+# O Prettier já ignora node_modules e o que está no .gitignore.
+package-lock.json
+
+# Skills de terceiros, geradas por ferramenta
+.agents/
+.claude/
+skills-lock.json
