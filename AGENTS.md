@@ -10,16 +10,19 @@ Este arquivo orienta agentes de IA ao trabalhar neste repositório.
 
 - **Next.js** com **App Router** (versões em `package.json`)
 - JavaScript (sem TypeScript)
+- **PostgreSQL** local no Docker (`compose.yaml`), com as credenciais em `.env.development`. Se existir, a `DATABASE_URL` tem prioridade sobre elas e usa SSL (ex.: Neon, na Vercel)
 - Versão do Node.js fixada em `.nvmrc`
 
 ## Comandos
 
 ```bash
 npm install     # instala as dependências
+npm run db:up   # sobe o banco local no Docker e espera ficar pronto
+npm run db:down # desliga o banco local (os dados ficam no volume)
 npm run dev     # servidor de desenvolvimento
 npm run build   # build de produção
 npm run start   # sobe o build de produção
-npm test        # faz o build, sobe o servidor, roda os testes e desliga o servidor
+npm test        # sobe o banco, faz o build, sobe o servidor, roda os testes e desliga o servidor
 npm run lint    # verifica o código com o ESLint
 npm run format  # formata os arquivos com o Prettier
 npm run format:check  # só verifica a formatação, sem alterar arquivos
@@ -29,3 +32,4 @@ npm run format:check  # só verifica a formatação, sem alterar arquivos
 
 - Mensagens de commit em português, no imperativo (ex.: "Migra o site para Next.js...").
 - Conteúdo e interface em português do Brasil.
+- Toda rota precisa de um teste E2E, que acessa o servidor e o banco de verdade, sem mocks. O teste fica em `tests/`, no mesmo caminho da rota e com o nome do método (ex.: `app/api/v1/status/route.js` → `tests/api/v1/status/get.test.js`).

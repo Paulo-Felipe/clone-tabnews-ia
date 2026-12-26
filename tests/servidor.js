@@ -8,6 +8,9 @@ const RAIZ = fileURLToPath(new URL("..", import.meta.url));
 const NEXT = fileURLToPath(
   new URL("../node_modules/next/dist/bin/next", import.meta.url),
 );
+const ARQUIVO_ENV = fileURLToPath(
+  new URL("../.env.development", import.meta.url),
+);
 const LIMITE_PARA_SUBIR = 30_000;
 const LIMITE_PARA_DESLIGAR = 5_000;
 
@@ -59,6 +62,10 @@ async function desligar(processo) {
 }
 
 export default async function setup(project) {
+  // O `next start` não lê o .env.development. Carregado aqui, ele vale para o
+  // servidor e para os testes, sem sobrescrever variáveis já definidas.
+  process.loadEnvFile(ARQUIVO_ENV);
+
   const porta = await buscarPortaLivre();
   const url = `http://127.0.0.1:${porta}`;
 
